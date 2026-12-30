@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172033">
+  <title>Ruby Price Viewer</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- SheetJS parses .xls files locally in the browser. -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="brand">RUBY</div><div class="subtitle">PRICE VIEWER</div></div>
+    <button id="uploadBtn" class="button primary">Upload Excel</button>
+    <input id="fileInput" type="file" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+  </header>
+
+  <main class="container">
+    <section class="status-card">
+      <div><div class="status-title">Price list status</div><div id="fileStatus" class="muted">No price list uploaded yet</div></div>
+      <div id="productCount" class="count">0 products</div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-page="searchPage">Search</button>
+      <button class="tab" data-page="allPage">All Products</button>
+    </nav>
+
+    <section id="searchPage" class="page active">
+      <label class="field-label" for="searchInput">Search by product code or name</label>
+      <input id="searchInput" class="search-input" type="search" placeholder="Enter product code or name..." autocomplete="off">
+      <div id="searchResults" class="results"><div class="empty">Upload your Excel price list to get started.</div></div>
+    </section>
+
+    <section id="allPage" class="page">
+      <div class="section-heading"><div><h1>All Products</h1><p class="muted">Browse your uploaded price list.</p></div></div>
+      <input id="allSearchInput" class="search-input" type="search" placeholder="Filter products..." autocomplete="off">
+      <div id="allResults" class="results"></div>
+      <button id="loadMoreBtn" class="button secondary full" hidden>Load more</button>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+    <footer>Price data is saved in this browser on this device.</footer>
+  </main>
+
+  <dialog id="uploadDialog" class="dialog">
+    <div class="dialog-content">
+      <div class="dialog-icon">↑</div>
+      <h2>Upload price list</h2>
+      <p>Select the latest Excel file exported from your billing software.</p>
+      <div class="file-drop" id="dropZone">
+        <strong>Choose an Excel file</strong>
+        <span>Supported: .xls and .xlsx</span>
+        <button id="chooseFileBtn" class="button primary">Choose file</button>
+      </div>
+      <p class="small muted">Your file is processed in this browser. It is not uploaded to a server.</p>
+      <button id="cancelUploadBtn" class="text-button">Cancel</button>
+    </div>
+  </dialog>
+</body>
+</html>
